@@ -12,5 +12,14 @@ public class GameConstants {
     public static final double ballDiameter = 16.0;
     public static final double ballRadius = ballDiameter/2.0;
     public static final double ballSpeed = 6.0;
+
+    public static final int brickRows = 5;
+    public static final int brickColumns=8;
+    public static final int brickWidth=85;
+    public static final int brickHeight=25;
+    public static final int brickGap=6;
+    public static final int brickStartY=60;
+    public static final int brickStartX=39;
+    public static final int brickPoint=100;
 }
 
