@@ -124,7 +124,7 @@ public class BreakoutCanvas extends GCanvas {
             text = "Game Over - Press R to restart";
         }
         else if (game.getState() == GameState.victory){
-            text = "You Win - Press R to restart";
+            text = "You Win! Score: " + game.getScore() + " - Press R to restart";
         }
 
         if (!text.equals("")){

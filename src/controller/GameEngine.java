@@ -53,6 +53,7 @@ public class GameEngine extends GraphicsProgram {
 
     @Override
     public void init(){
+        getMenuBar().setVisible(false);
 
         memoryStorage = new InMemoryScoreStorage();
 
