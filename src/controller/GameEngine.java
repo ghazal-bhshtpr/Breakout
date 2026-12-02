@@ -11,6 +11,8 @@ import model.Brick;
 import view.BreakoutCanvas;
 import storage.InMemoryScoreStorage;
 import java.awt.event.KeyEvent;
+import storage.HighScoreStorage;
+import storage.FileScoreStorage;
 
 //می خوایم کلاس انجین علاوه بر امکاناتی که خودمون براش مینویسیم امکانات آماده گرفیکزپروگرم رو هم داشته باشه
 public class GameEngine extends GraphicsProgram {
@@ -18,6 +20,11 @@ public class GameEngine extends GraphicsProgram {
     public static final int APPLICATION_WIDTH = GameConstants.canvasWidth;
     public static final int APPLICATION_HEIGHT = GameConstants.canvasHeight;
 
+    private HighScoreStorage memoryStorage;
+    private HighScoreStorage fileStorage;
+
+    private boolean fileStorageActive;
+    private boolean sPressed;
 //می خوایم اینا رو بیاریم و یجورایی بهم وصلشون کنیم
     private Game game;
     private BreakoutCanvas canvas;
@@ -47,8 +54,13 @@ public class GameEngine extends GraphicsProgram {
     @Override
     public void init(){
 
-        InMemoryScoreStorage storage = new InMemoryScoreStorage();
-        game = new Game(storage);
+        memoryStorage = new InMemoryScoreStorage();
+
+        fileStorage = new FileScoreStorage(GameConstants.highScoreFileName);
+
+        game = new Game(memoryStorage);
+
+        fileStorageActive = false;
 
 //دریافت صفحه گرافیکی
 //دلیل تبدیل: چون نوع خروجی متد getGCanvas() در کتابخانه ACM از نوع GCanvas است، ولی صفحه‌ای که ما قبلاً ساختیم واقعاً از نوع BreakoutCanvas است.
@@ -61,7 +73,7 @@ public class GameEngine extends GraphicsProgram {
         addKeyListeners();
 
 //آماده کردن تصویر بازی
-        canvas.render(game);
+        canvas.render(game, fileStorageActive);
 //رسم دوباره صفحه گرافیکی
         canvas.repaint();
     }
@@ -100,7 +112,7 @@ public class GameEngine extends GraphicsProgram {
 //به روزرسانی موقعیت توپ، سکو و وضعیت بازی
         updateGame();
 //آماده سازی تصویر جدید بازی
-        canvas.render(game);
+        canvas.render(game, fileStorageActive);
 //درخواست نمایش تصویر جدید
         canvas.repaint();
     }
@@ -148,12 +160,19 @@ public class GameEngine extends GraphicsProgram {
         }
 
         else if (key == KeyEvent.VK_R){
-
             if (!rPressed){
                 game.reset();
             }
 
             rPressed = true;
+        }
+
+        else if (key == KeyEvent.VK_S){
+            if (!sPressed){
+                switchStorage();
+            }
+
+            sPressed = true;
         }
     }
 
@@ -183,6 +202,10 @@ public class GameEngine extends GraphicsProgram {
 
         else if (key == KeyEvent.VK_R){
             rPressed = false;
+        }
+
+        else if (key == KeyEvent.VK_S){
+            sPressed = false;
         }
     }
 
@@ -280,9 +303,9 @@ public class GameEngine extends GraphicsProgram {
 
 //برخورد با دیواره بالایی
 
-        if (ball.getY() <= 0){
+        if (ball.getY() <= GameConstants.hudHeight){
 
-            ball.setY(0);
+            ball.setY(GameConstants.hudHeight);
 
             if (ball.getVy() < 0){
                 ball.reverseY();
@@ -421,11 +444,11 @@ public class GameEngine extends GraphicsProgram {
 //اگر در هر دو محور همپوشانی داشته باشیم، برخورد رخ داده
 
                 if (overlapX > 0 && overlapY > 0){
-
                     brick.hit();
 
-                    game.addScore();
-
+                    if (brick.isDestroyed()){
+                        game.addScore();
+                    }
 
 //بازتاب در محوری که همپوشانی کمتری دارد
 
@@ -462,6 +485,19 @@ public class GameEngine extends GraphicsProgram {
                     return;
                 }
             }
+        }
+    }
+
+//تعویض روش ذخیره سازی رکورد
+    private void switchStorage(){
+        if (fileStorageActive){
+            game.setStorage(memoryStorage);
+            fileStorageActive = false;
+        }
+
+        else{
+            game.setStorage(fileStorage);
+            fileStorageActive = true;
         }
     }
 }

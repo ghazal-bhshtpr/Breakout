@@ -4,15 +4,22 @@ import config.GameConstants;
 public class Brick{
     private final int x;
     private final int y;
-    private boolean destroyed;
+    private int remainingHits;
 
-    public Brick(int newX, int newY){
-        x= newX;
-        y= newY;
+    public Brick(int newX, int newY, int newHits){
+        x = newX;
+        y = newY;
+        remainingHits = newHits;
     }
 
     public void hit(){
-        destroyed=true;
+        if (!isDestroyed()){
+            remainingHits--;
+        }
+    }
+
+    public boolean isDestroyed(){
+        return remainingHits == 0;
     }
 
     public int getX(){
@@ -31,7 +38,8 @@ public class Brick{
         return GameConstants.brickWidth;
     }
 
-    public boolean isDestroyed(){
-        return destroyed;
+//برای تعیین رنگ در بخش view
+    public int getRemainingHits(){
+    return remainingHits;
     }
 }

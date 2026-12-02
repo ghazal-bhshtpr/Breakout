@@ -1,1 +1,8 @@
 *.class
+highscore.txt
+.idea/
+.vscode/
+*.iml
+out/
+.DS_Store
+Thumbs.db

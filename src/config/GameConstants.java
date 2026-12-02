@@ -31,5 +31,11 @@ public class GameConstants {
     public static final int ticksPerSecond = 60;
     public static final double millisecondsPerSecond = 1000.0;
     public static final double maxBounceAngle = 60.0;
+
+    public static final int brickInitialHits = 2;
+    public static final int normalBrickHits = 1;
+    public static final int resistantBrickRows = 2;
+
+    public static final String highScoreFileName = "highscore.txt";
 }
 

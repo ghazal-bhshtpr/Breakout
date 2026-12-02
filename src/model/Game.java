@@ -34,9 +34,15 @@ public class Game {
                 for (int j=0; j <GameConstants.brickColumns; j++){
                     int x = GameConstants.brickStartX + j * (GameConstants.brickWidth + GameConstants.brickGap);
 //مرور شود
-                    bricks[i][j] = new Brick(x,y);
+//تعیین مقاومت آجر بر اساس شماره ردیف
+                if (i < GameConstants.resistantBrickRows){
+                    bricks[i][j] = new Brick(x, y, GameConstants.brickInitialHits);
                 }
-        }
+                else{
+                    bricks[i][j] = new Brick(x, y, GameConstants.normalBrickHits);
+                }
+                }
+            }
     }
 
     public Paddle getPaddle() {
@@ -95,5 +101,12 @@ public class Game {
             highScore = score;
             storage.saveHighScore(highScore);
         }
+    }
+
+//تغییر روش ذخیره سازی رکورد
+    public void setStorage(HighScoreStorage newStorage){
+        storage = newStorage;
+        highScore = Math.max(highScore, storage.loadHighScore());
+        storage.saveHighScore(highScore);
     }
 }
