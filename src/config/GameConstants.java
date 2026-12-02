@@ -23,5 +23,9 @@ public class GameConstants {
     public static final int brickPoint=100;
 
     public static final int initialLives=3;
+
+    public static final int hudHeight = 35;
+    public static final int hudTextX = 10;
+    public static final int hudTextY = 25;
 }
 
