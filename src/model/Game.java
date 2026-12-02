@@ -1,5 +1,6 @@
 package model;
 import config.GameConstants;
+import storage.HighScoreStorage;
 
 //کلاسی که مسئول کل بازی و آماده کردن اجزای اون هست رو می‌سازیم
 public class Game {
@@ -9,8 +10,12 @@ public class Game {
     private GameState state;
     private int score;
     private int lives;
+    private HighScoreStorage storage;
+    private int highScore;
 
-    public Game(){
+    public Game(HighScoreStorage newStorage){
+        storage = newStorage;
+        highScore = storage.loadHighScore();
         reset();
     }
 
@@ -79,5 +84,16 @@ public class Game {
             }
         }
         return true;
+    }
+
+    public int getHighScore(){
+        return highScore;
+    }
+
+    public void updateHighScore(){
+        if (score > highScore){
+            highScore = score;
+            storage.saveHighScore(highScore);
+        }
     }
 }
