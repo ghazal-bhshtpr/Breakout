@@ -27,5 +27,9 @@ public class GameConstants {
     public static final int hudHeight = 35;
     public static final int hudTextX = 10;
     public static final int hudTextY = 25;
+
+    public static final int ticksPerSecond = 60;
+    public static final double millisecondsPerSecond = 1000.0;
+    public static final double maxBounceAngle = 60.0;
 }
 
