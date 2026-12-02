@@ -21,5 +21,7 @@ public class GameConstants {
     public static final int brickStartY=60;
     public static final int brickStartX=39;
     public static final int brickPoint=100;
+
+    public static final int initialLives=3;
 }
 
